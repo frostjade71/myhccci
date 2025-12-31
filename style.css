@@ -1,0 +1,1679 @@
+:root {
+  --primary: #1a237e;
+  --secondary: #f5f8ff;
+  --dark: #0d1440;
+  --light: #ffffff;
+  --gray: #e8eaf6;
+  --text: #283593;
+  --text-light: #5c6bc0;
+  --bg-color: #f5f8ff;
+  --card-bg: #ffffff;
+  --border-color: #e8eaf6;
+  --primary-rgb: 26, 35, 126;  /* RGB values for primary color */
+}
+
+[data-theme="dark"] {
+  --primary: #3949ab;
+  --secondary: #141414;    /* Darker secondary background */
+  --dark: #0d1440;
+  --light: #141414;        /* Darker light background */
+  --gray: #2a2a3e;
+  --text: #e8eaf6;
+  --text-light: #c5cae9;
+  --bg-color: #0a0a0a;     /* Darker main background */
+  --card-bg: #141414;      /* Darker card background */
+  --border-color: #2a2a3e;
+  --modal-bg: #141414;     /* Darker modal background */
+  --modal-text: #e8eaf6;
+  --input-bg: #333333;
+  --primary-rgb: 57, 73, 171;  /* Lighter RGB values for dark mode */
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text);
+  margin: 0;
+  line-height: 1.6;
+  transition: background-color 0.3s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Navigation - Remove transitions */
+.navbar {
+    background: var(--card-bg);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 1rem 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Header Profile Picture Styles */
+.nav-right .profile-link {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-left: 10px;
+}
+
+.nav-right .profile-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.nav-brand {
+    margin-right: 20px;
+}
+
+.nav-brand h1 {
+    color: var(--text);
+    font-size: 24px;
+    margin: 0;
+}
+
+/* Header and Navbar Dark Mode - Remove transitions */
+[data-theme="dark"] .navbar {
+    background-color: var(--card-bg);
+}
+
+[data-theme="dark"] .nav-brand h1 {
+    color: var(--text);
+}
+
+[data-theme="dark"] .nav-content {
+    background-color: var(--card-bg);
+}
+
+[data-theme="dark"] .theme-toggle {
+    color: var(--text);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+    background-color: var(--secondary);
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(26, 35, 126, 0.08);
+  padding: 20px;
+  margin: 20px 0;
+  border: 1px solid var(--border-color);
+}
+
+/* Forms */
+.form-control {
+  width: calc(100% - 24px); /* Account for padding */
+  padding: 12px;
+  border: 1px solid var(--gray);
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+  background-color: var(--card-bg);  /* Change this line */
+  color: var(--text);  /* Add this line */
+}
+
+[data-theme="dark"] .form-control {
+  background-color: var(--input-bg);  /* Add this block */
+  color: var(--text);
+  border-color: var(--border-color);  /* Changed from default to match dark theme border */
+}
+
+[data-theme="dark"] .comment-form textarea {
+  border-color: var(--border-color);  /* Specific override for comment textarea */
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="file"],
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+  font-size: 14px;
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--light);
+}
+
+.btn-primary:hover {
+  background: var(--dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(26, 35, 126, 0.2);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Posts */
+.post-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  border: double 2px transparent;
+  background-image: linear-gradient(var(--card-bg), var(--card-bg)), 
+                   linear-gradient(135deg, rgba(255, 223, 86, 0.3), rgba(255, 196, 0, 0.1));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 2px 4px rgba(26, 35, 126, 0.05);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.post-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post-edit-actions {
+    text-align: right;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--gray);
+}
+
+.btn-edit {
+    background-color: transparent;
+    color: #666;
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-edit:hover {
+    background-color: var(--secondary);
+    transform: rotate(5deg);
+}
+
+.edit-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.edit-buttons form {
+    margin: 0;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #c82333;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+
+.edit-form {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: var(--secondary);
+    border-radius: 6px;
+}
+
+.edit-form textarea {
+    margin-bottom: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Edit Form Dark Mode Styles */
+[data-theme="dark"] .edit-form .btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .edit-form .btn-primary:hover {
+    background-color: var(--dark);
+}
+
+[data-theme="dark"] .edit-form .btn {
+    color: var(--text-light);
+}
+
+[data-theme="dark"] .edit-form .btn:not(.btn-primary) {
+    color: #000000;
+}
+
+/* Comments */
+.comments-section {
+  margin-top: 10px;  /* Reduced from 15px */
+  padding-top: 10px; /* Reduced from 15px */
+  border-top: 1px solid var(--gray);
+}
+
+.comment-item {
+    padding: 8px;    /* Reduced from 12px */
+    border-radius: 4px; /* Reduced from 6px */
+    background: var(--secondary);
+    margin: 4px 0;   /* Reduced from 5px */
+    border: 1px solid var(--gray);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;       /* Reduced from 10px */
+}
+
+.comment-content {
+    flex: 1;
+}
+
+.comment-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.comment-avatar {
+    width: 24px;    /* Reduced from 28px */
+    height: 24px;   /* Reduced from 28px */
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.comment-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;      /* Reduced from 2px */
+    flex: 1;
+}
+
+.comment-user-info small {
+    color: var(--text-light);
+    font-size: 0.8em;
+}
+
+.comment-user-name {
+    margin-bottom: 1px; /* Reduced from 2px */
+    font-size: 0.9em;  /* Added to make name smaller */
+}
+
+.comment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;      /* Reduced from 4px */
+}
+
+.comment-text {
+    word-break: break-word;
+    color: var(--text);
+    margin-top: 2px;  /* Reduced from 4px */
+    margin-left: 0;
+    font-size: 0.9em; /* Added to make text smaller */
+}
+
+.comment-header small {
+    color: var(--text-light);
+    font-size: 0.75em; /* Reduced from 0.8em */
+}
+
+/* Comment form adjustments */
+.comment-form textarea {
+    min-height: 40px;  /* Reduced from 60px */
+    padding: 8px;      /* Added smaller padding */
+    font-size: 0.9em;  /* Added smaller font size */
+}
+
+.comment-container {
+    margin-top: 10px;  /* Reduced from 15px */
+    padding: 10px;     /* Reduced from 15px */
+}
+
+/* Profile Styles */
+.profile-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.profile-header {
+    text-align: left;
+    position: relative;
+    padding-top: 120px;
+    padding-bottom: 30px;  /* Added padding at bottom */
+    overflow: hidden;
+}
+
+.profile-cover {
+    height: 120px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    background-position: center 75% !important;  /* Changed from 25% to 75% to show bottom part */
+}
+
+.profile-content {
+    position: relative;
+    display: flex;
+    gap: 30px;
+    padding: 0 40px;  /* Removed top/bottom padding */
+    align-items: flex-start;
+    margin-bottom: 20px; /* Added margin instead of padding */
+    margin-top: 30px;  /* Reduced from 40px */
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    margin: -90px 0 0 0;  /* Increased negative margin from -60px to -90px */
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid var(--light);
+    object-fit: cover;
+}
+
+.profile-info-container {
+    padding-top: 0;  /* Reduced from 5px to 0 */
+    padding-bottom: 10px;  /* Added bottom padding */
+}
+
+.profile-name {
+    margin: 0;
+    font-size: 24px;
+    color: var(--text);
+}
+
+.profile-email {
+    color: #666;
+    margin: 5px 0;
+}
+
+.profile-bio {
+    margin: 15px 0;
+    color: var(--text);
+}
+
+.profile-info {
+    margin: 15px 0;
+    padding: 15px;
+    background: var(--secondary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    max-width: 100%;
+}
+
+.profile-course {
+    color: var(--text);
+    font-weight: 500;
+    margin: 0 0 8px 0;
+}
+
+.profile-bio {
+    color: var(--text-light);
+    margin: 0;
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+
+[data-theme="dark"] .profile-info {
+    background: var(--card-bg);
+}
+
+/* Profile Link Styles */
+.profile-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-left: 8px;
+    width: 24px;  
+    height: 24px;
+    border-radius: 50%;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.profile-link:hover {
+    transform: scale(1.1);
+}
+
+.profile-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Auth Pages */
+.auth-container {
+    max-width: 400px;
+    margin: 40px auto;
+}
+
+.auth-card {
+    text-align: center;
+}
+
+.auth-form {
+    margin: 20px 0;
+}
+
+.auth-footer {
+    margin-top: 20px;
+    color: #666;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* Post Interactions */
+.post-actions {
+    display: flex;
+    align-items: center;  /* Add this */
+    justify-content: space-between;  /* Add this */
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap; /* Allow wrapping for small screens */
+}
+
+.post-actions input[type="file"] {
+    flex: 1;
+    min-width: 200px;
+}
+
+.like-form {
+    margin: 0;
+}
+
+.comments-list {
+    margin-top: 15px;
+}
+
+.comment-item {
+    padding: 10px;
+    border-radius: 6px;
+    background: var(--secondary);
+    margin: 5px 0;
+    border: 1px solid var(--gray);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Comment Delete Button Styles */
+.delete-comment-form {
+    margin: 0;
+    margin-left: auto;
+}
+
+.btn-delete-comment {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+}
+
+.btn-delete-comment:hover {
+    opacity: 1;
+    background: rgba(220, 53, 69, 0.1);
+}
+
+.comment-item:hover .btn-delete-comment {
+    opacity: 1;
+}
+
+[data-theme="dark"] .btn-delete-comment {
+    color: #ff4d4d;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px;
+    height: calc(100vh - 100px);
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    border: double 2px transparent;
+    background-image: linear-gradient(var(--card-bg), var(--card-bg)), 
+                     linear-gradient(135deg, rgba(255, 223, 86, 0.3), rgba(255, 196, 0, 0.1));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 2px 8px rgba(26, 35, 126, 0.08);
+}
+
+.main-content {
+    flex-grow: 1;
+    max-width: calc(100% - 300px);
+}
+
+.sidebar-search {
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--gray);
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.search-results {
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.search-result-item {
+    padding: 10px;
+    border-bottom: 1px solid var(--gray);
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.search-result-item img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    text-decoration: none;
+    color: var(--text);
+    border-radius: 6px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-item:hover, .menu-item.active {
+    background: rgba(var(--primary-rgb), 0.05);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 35, 126, 0.1);
+}
+
+/* Remove or comment out the old pulse animation for menu items */
+/* @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+} */
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid var(--gray);
+    padding-top: 10px;
+}
+
+/* Students Page */
+.students-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Reduced from 250px */
+    gap: 15px; /* Reduced from 20px */
+    padding: 15px 0;
+}
+
+.student-card {
+    text-align: center;
+    padding: 15px; /* Reduced from 20px */
+}
+
+.student-avatar {
+    width: 80px; /* Reduced from 120px */
+    height: 80px; /* Reduced from 120px */
+    border-radius: 50%;
+    margin: 0 auto 10px; /* Reduced bottom margin from 15px */
+    object-fit: cover;
+}
+
+.student-card h3 {
+    font-size: 0.95rem; /* Added smaller font size */
+    margin: 0 0 5px 0;
+}
+
+.student-card small {
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.student-card .btn {
+    padding: 6px 12px; /* Reduced from 8px 16px */
+    font-size: 0.8rem; /* Reduced from 0.85rem */
+    min-width: 60px; /* Added to maintain consistent width */
+    text-decoration: none; /* Added to remove underline */
+}
+
+/* Add dark mode button styles */
+[data-theme="dark"] .student-card .btn-primary {
+    color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 15px;
+  }
+}
+
+/* Add these styles after the .post-content styles */
+.post-content img.post-image {
+    max-width: 500px;
+    max-height: 300px; /* Add max-height constraint */
+    height: auto;
+    width: auto; /* Allow natural scaling */
+    border-radius: 8px;
+    display: block;
+    margin: 10px auto; /* Center the image */
+    object-fit: contain; /* Ensure entire image is visible */
+}
+
+/* Like Button Styles */
+.btn.liked {
+    background-color: #ff4081;
+    color: white;
+}
+
+.like-count {
+    display: inline-block;
+    margin-left: 5px;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+    color: var(--text);
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.like-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text);
+}
+
+.like-user img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.like-user span {
+    color: var(--text);
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: var(--text);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Like Button Animation Styles */
+.like-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.heart-icon {
+    display: inline-block;
+    transform-origin: center;
+}
+
+.heart-pulse {
+    animation: pulse 0.3s ease;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.5);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Update existing liked button style */
+.btn.like-btn.liked {
+    background-color: #ff4081;
+    color: white;
+    transform: scale(1.05);
+}
+
+.btn.like-btn.liked:hover {
+    background-color: #f50057;
+}
+
+.btn.like-btn {
+    padding: 8px 16px;
+    transition: all 0.2s ease;
+}
+
+.btn.like-btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn.like-btn:hover .heart-icon {
+    animation: heartBeat 1s infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.2); }
+}
+
+.sidebar-search input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background-color: var(--gray);
+    animation: rotate360 0.5s ease-out;
+}
+
+@keyframes rotate360 {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.theme-toggle i {
+    font-size: 20px;
+}
+
+/* Auth Buttons Animation */
+.auth-form .btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-form .btn:hover::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translate(-50%, -50%) rotate(35deg);
+    animation: shine 0.5s ease-out;
+}
+
+@keyframes shine {
+    from { transform: translate(-50%, -50%) rotate(35deg) translateX(-100%); }
+    to { transform: translate(-50%, -50%) rotate(35deg) translateX(100%); }
+}
+
+/* Add smooth transitions */
+/* Remove or modify this overly broad transition */
+/* Add specific transitions only where needed */
+body,
+.card,
+.sidebar,
+.post-card,
+.comment-item,
+.form-control,
+.modal-content {
+    transition: background-color 0.2s ease;
+}
+
+.nav-brand h1,
+.menu-item,
+.post-meta small,
+.comment-text,
+.profile-name,
+.profile-bio {
+    transition: color 0.2s ease;
+}
+
+/* Add this new rule */
+.create-post textarea {
+    resize: none;
+    min-height: 40px;  /* Reduced from 80px to 50px */
+}
+
+/* Add this after your existing dark mode styles */
+[data-theme="dark"] .btn-primary {
+    color: #ffffff;
+}
+
+/* Add these styles */
+.post-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.post-meta h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.post-meta small {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.post-content {
+    margin-top: 25px;  /* Add space between header and content */
+    padding-top: 5px;
+}
+
+.post-content p {
+    margin-top: 0;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+/* Comment Button Styles */
+.btn-comment {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: 1px solid var(--gray);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-comment:hover {
+    background: var(--secondary);
+    transform: translateY(-1px);
+}
+
+.btn-comment i {
+    font-size: 14px;
+}
+
+/* Comment Container Styles */
+.comment-container {
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--secondary);
+    border-radius: 8px;
+    border: 1px solid var(--gray);
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.comment-form textarea {
+    min-height: 60px;
+    resize: none; /* Changed from resize: vertical */
+}
+
+.comment-form button {
+    align-self: flex-end;
+}
+
+[data-theme="dark"] .comment-container {
+    background: var(--card-bg);
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .post-card,
+[data-theme="dark"] .create-post {
+    background-image: linear-gradient(var(--card-bg), var(--card-bg)), 
+                     linear-gradient(135deg, rgba(255, 223, 86, 0.2), rgba(255, 196, 0, 0.05));
+}
+
+/* Delete Warning Modal Styles */
+.warning-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.warning-modal.show {
+    opacity: 1;
+}
+
+.warning-content {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-20px);
+    transition: transform 0.2s ease;
+}
+
+.warning-modal.show .warning-content {
+    transform: translateY(0);
+}
+
+.warning-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+    color: #dc3545;
+}
+
+.warning-header i {
+    font-size: 24px;
+}
+
+.warning-header h3 {
+    margin: 0;
+    color: var(--text);
+}
+
+.warning-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 1.5rem;
+}
+
+.warning-actions form {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-secondary {
+    background: var(--gray);
+    color: var(--text);
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+[data-theme="dark"] .warning-content {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+/* Comment Delete Warning Modal Styles */
+.warning-content-small {
+    max-width: 320px;
+    padding: 1.5rem;
+    transform: scale(0.95);
+    transition: transform 0.2s ease;
+}
+
+.warning-modal.show .warning-content-small {
+    transform: scale(1);
+}
+
+[data-theme="dark"] .warning-content-small {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+.warning-content-small .warning-header {
+    margin-bottom: 0.8rem;
+}
+
+.warning-content-small .warning-header i {
+    font-size: 20px;
+}
+
+.warning-content-small p {
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+}
+
+.warning-content-small .warning-actions {
+    margin-top: 1rem;
+}
+
+.warning-content-small .btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+/* Profile Edit Styles */
+.edit-profile-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.profile-header .btn {
+    margin-top: 15px;
+}
+
+.profile-edit {
+    margin-top: 20px;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Add these styles */
+.delete-account-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.delete-account-section .btn-danger {
+    background: #dc3545;
+    color: white;
+    padding: 8px 16px;
+    font-size: 0.9em;
+}
+
+.delete-account-section .btn-danger:hover {
+    background: #c82333;
+}
+
+#deleteAccountModal .warning-content {
+    max-width: 400px;
+}
+
+#deleteAccountModal .warning-header {
+    color: #dc3545;
+}
+
+#deleteAccountModal .warning-header i {
+    color: #dc3545;
+}
+
+/* Add these styles */
+.create-post .post-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-right: 0; /* Remove padding */
+    margin-right: -20px; /* Add negative margin to push button outside container */
+}
+
+.create-post .btn-primary {
+    margin-left: auto;
+    margin-right: 20px; /* Add right margin for spacing from edge */
+}
+
+/* Image Upload Styles */
+.image-upload {
+    margin-bottom: 0;  /* Change from 10px to 0 */
+    display: flex;     /* Add this */
+    align-items: center; /* Add this */
+}
+
+.file-input {
+    display: none;
+}
+
+.file-label {
+    display: inline-block;
+    padding: 8px;
+    cursor: pointer;
+    color: var(--text);
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.file-label:hover {
+    background: var(--secondary);
+    transform: translateY(-1px);
+}
+
+.file-label i {
+    font-size: 1.2rem;
+}
+
+.file-label .tooltip {
+    position: absolute;
+    background: var(--card-bg);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -30px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-color);
+}
+
+.file-label:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+    bottom: -25px;
+}
+
+[data-theme="dark"] .file-label {
+    color: var(--text-light);
+}
+
+[data-theme="dark"] .file-label:hover {
+    background: rgba(var(--primary-rgb), 0.1);
+}
+
+/* Image Preview Styles */
+.image-preview {
+    position: relative;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.image-preview img {
+    max-width: 100px;
+    max-height: 100px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.remove-preview {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    font-size: 12px;
+    color: var(--text);
+    transition: all 0.2s ease;
+}
+
+.remove-preview:hover {
+    background: var(--secondary);
+    transform: scale(1.1);
+}
+
+[data-theme="dark"] .remove-preview {
+    background: var(--card-bg);
+    color: var(--text-light);
+}
+
+[data-theme="dark"] .remove-preview:hover {
+    background: rgba(var(--primary-rgb), 0.1);
+}
+
+/* Like Button Container Styles */
+.like-btn-container {
+    position: relative;
+    display: inline-block;
+}
+
+.btn-show-likes {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.like-btn-container:hover .btn-show-likes {
+    opacity: 1;
+    visibility: visible;
+}
+
+[data-theme="dark"] .btn-show-likes {
+    background: var(--card-bg);
+    color: var(--text);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .btn-show-likes:hover {
+    background: rgba(var(--primary-rgb), 0.1);
+}
+
+/* Post Interaction Buttons */
+.post-interaction-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.post-interaction-buttons .like-form {
+    margin: 0;
+}
+
+.post-interaction-buttons .btn-comment {
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.post-interaction-buttons .btn-comment:hover {
+    transform: translateY(-1px);
+}
+
+.post-interaction-buttons .btn-comment i {
+    font-size: 1.2rem;
+}
+
+[data-theme="dark"] .post-interaction-buttons .btn-comment {
+    color: var(--text-light);
+}
+
+[data-theme="dark"] .post-interaction-buttons .btn-comment:hover {
+    color: var(--text);
+}
+
+/* Counter Animation Styles */
+.counter {
+    transition: color 0.3s ease;
+    display: inline-block;
+}
+
+.counter:hover {
+    color: var(--primary);
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-item {
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+}
+
+.stat-item:hover .counter {
+    color: var(--primary);
+}
+
+.stat-item p {
+    margin: 5px 0 0 0;
+    font-size: 1.8em;
+    color: var(--primary);
+    font-weight: bold;
+    cursor: default;
+}
+
+/* Post Button Shine Effect */
+.create-post .btn-primary {
+    position: relative;
+    overflow: hidden;
+}
+
+.create-post .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transform: translateX(-100%);
+    transition: none;
+}
+
+.create-post .btn-primary:hover::before {
+    transform: translateX(100%);
+    transition: transform 0.6s;
+}
+
+/* Add hover effect for dark theme */
+[data-theme="dark"] .create-post .btn-primary::before {
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.05),
+        transparent
+    );
+}
+
+.remove-pp-btn {
+    margin-top: 4px;  /* Reduced from 6px */
+    font-size: 0.7em;  /* Reduced from 0.75em */
+    padding: 2px 6px;  /* Reduced from 3px 8px */
+    display: inline-flex;  /* Added for better alignment */
+    align-items: center;  /* Added for better alignment */
+}
+
+.remove-pp-btn i {
+    margin-right: 2px;  /* Reduced from 3px */
+    font-size: 0.8em;  /* Reduced from 0.85em */
+}
+
+.profile-pic-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-pic-controls .form-control {
+    margin-bottom: 0;
+}
+
+.remove-pp-btn {
+    padding: 6px;
+    height: 28px;
+    width: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.remove-pp-btn i {
+    font-size: 0.9em;
+}
+
+.students-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--card-bg);
+    color: var(--text-light);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    line-height: 1;
+}
+
+.students-count i {
+    font-size: 0.9em;
+}
+
+[data-theme="dark"] .students-count {
+    background: var(--secondary);
+}
+
+.course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.student-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--card-bg);
+    color: var(--text-light);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    white-space: nowrap;
+}
+
+.student-counter i {
+    font-size: 0.9em;
+    margin-right: 2px;
+}
+
+[data-theme="dark"] .student-counter {
+    background: var(--secondary);
+}
+
+.course-name {
+    font-size: 0.9rem;  /* Changed from 1rem to 0.9rem */
+    color: var(--text);
+    line-height: 1.4;
+    font-weight: 500;
+    margin: 0;
+    display: inline-block;
+    width: calc(100% - 80px);  /* Added to prevent overflow */
+}
+
+/* Logout Modal Styles */
+#logoutModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+#logoutModal .modal-content {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    animation: fadeIn 0.3s ease;
+}
+
+#logoutModal .warning-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+#logoutModal .warning-header i {
+    font-size: 1.5em;
+    color: var(--primary);
+}
