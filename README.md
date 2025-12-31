@@ -116,7 +116,8 @@ The `uploads/` directory stores user-uploaded content. Ensure proper permissions
 **Version**: 1.0.0  
 **Created**: March 2025  
 **Last Updated**: December 31, 2025  
-**Status**: Active Development
+
+### **Status**: 🗂️Deprecated/Legacy
 
 ## Acknowledgments
 
